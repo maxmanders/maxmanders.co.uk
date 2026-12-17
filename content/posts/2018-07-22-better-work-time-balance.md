@@ -1,6 +1,6 @@
 ---
 title: Better Work Time Balance
-date: 2017-97-22
+date: 2018-07-22
 ---
 
 I kinda suck at time management. Well, maybe that’s not entirely accurate. I’m easily distracted, and rubbish at saying

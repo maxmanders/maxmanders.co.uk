@@ -1,8 +1,11 @@
 baseURL: "https://maxmanders.co.uk/"
 title: "Max Manders"
 theme: "hyde"
-languageCode: "en-gb"
-disqusShortname: "maxmanders"
+locale: "en-gb"
+
+services:
+  disqus:
+    shortname: "maxmanders"
 
 params:
   description: "a bit of dev / a bit of ops"
