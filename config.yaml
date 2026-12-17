@@ -3,10 +3,6 @@ title: "Max Manders"
 theme: "hyde"
 locale: "en-gb"
 
-services:
-  disqus:
-    shortname: "maxmanders"
-
 params:
   description: "a bit of dev / a bit of ops"
 
@@ -37,3 +33,7 @@ deployment:
       gzip: true
     - pattern: "^.+\\.(html|xml|json)$"
       gzip: true
+
+markup:
+  highlight:
+    noClasses: false

@@ -29,3 +29,7 @@ publish file:
 # Show what would change on S3 without uploading (needs AWS credentials)
 deploy-dry-run:
     hugo deploy --dryRun
+
+# Regenerate syntax.css for code highlighting, e.g. just syntax-css dracula
+syntax-css style="monokai":
+    hugo gen chromastyles --style={{ style }} > themes/hyde/static/css/syntax.css
