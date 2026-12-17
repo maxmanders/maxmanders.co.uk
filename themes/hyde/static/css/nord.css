@@ -1,0 +1,109 @@
+/*
+ * Nord dark colour scheme
+ *
+ * Overrides the colours in poole.css and hyde.css with the Nord palette
+ * (https://www.nordtheme.com/docs/colors-and-palettes). Load after both.
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* Polar Night */
+  --nord0: #2e3440;
+  --nord1: #3b4252;
+  --nord2: #434c5e;
+  --nord3: #4c566a;
+
+  /* Snow Storm */
+  --nord4: #d8dee9;
+  --nord6: #eceff4;
+
+  /* Frost */
+  --nord8: #88c0d0;
+
+  /* Aurora */
+  --nord13: #ebcb8b;
+
+  /* Not part of Nord: nord3 is too dark for text, so use a lighter grey for
+     secondary text that still meets WCAG AA contrast on nord0 */
+  --muted: #a3abba;
+}
+
+/* Body */
+body {
+  color: var(--nord4);
+  background-color: var(--nord0);
+}
+a {
+  color: var(--nord8);
+}
+h1, h2, h3, h4, h5, h6,
+strong,
+.post-title a,
+.masthead-title,
+.masthead-title a {
+  color: var(--nord6);
+}
+.post-title a:hover,
+.post-title a:focus {
+  color: var(--nord8);
+  text-decoration: none;
+}
+::selection {
+  background-color: var(--nord2);
+}
+
+/* Rules, quotes and secondary text */
+hr {
+  border-top-color: var(--nord2);
+  border-bottom-color: var(--nord0);
+}
+abbr,
+blockquote,
+.post-date,
+.message {
+  color: var(--muted);
+}
+abbr[title] {
+  border-bottom-color: var(--nord3);
+}
+blockquote {
+  border-left-color: var(--nord3);
+}
+
+/* Code */
+code {
+  color: var(--nord13);
+  background-color: var(--nord1);
+}
+pre,
+.highlight pre.chroma {
+  color: var(--nord4);
+  background-color: var(--nord1);
+}
+
+/* Tables and messages */
+table,
+td,
+th {
+  border-color: var(--nord2);
+}
+tbody tr:nth-child(odd) td,
+tbody tr:nth-child(odd) th,
+.message {
+  background-color: var(--nord1);
+}
+
+/* Sidebar */
+.sidebar {
+  color: var(--nord4);
+  background-color: var(--nord1);
+}
+.sidebar a,
+.sidebar-about h1 {
+  color: var(--nord6);
+}
+.sidebar a:hover,
+.sidebar a:focus {
+  color: var(--nord8);
+}

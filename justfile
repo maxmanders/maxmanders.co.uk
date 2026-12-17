@@ -31,5 +31,5 @@ deploy-dry-run:
     hugo deploy --dryRun
 
 # Regenerate syntax.css for code highlighting, e.g. just syntax-css dracula
-syntax-css style="monokai":
+syntax-css style="nord":
     hugo gen chromastyles --style={{ style }} > themes/hyde/static/css/syntax.css
