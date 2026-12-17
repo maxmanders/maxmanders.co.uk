@@ -28,7 +28,7 @@ deployment:
     URL: "s3://www.maxmanders.co.uk?region=eu-west-1"
     cloudFrontDistributionID: "E2GJBABJUJJTHC"
   matchers:
-    - pattern: "^.+\\.(js|css|png|jpg|gif|svg|ttf)$"
+    - pattern: "^.+\\.(js|css|png|jpg|gif|svg|ico|ttf)$"
       cacheControl: "max-age=31536000, no-transform, public"
       gzip: true
     - pattern: "^.+\\.(html|xml|json)$"
