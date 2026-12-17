@@ -26,10 +26,6 @@ drafts:
 publish file:
     perl -pi -e 's/^draft: true$/draft: false/' {{ quote(file) }}
 
-# Show what would change on S3 without uploading (needs AWS credentials)
-deploy-dry-run:
-    hugo deploy --dryRun
-
 # Regenerate syntax.css for code highlighting, e.g. just syntax-css dracula
 syntax-css style="nord":
     hugo gen chromastyles --style={{ style }} > themes/hyde/static/css/syntax.css
