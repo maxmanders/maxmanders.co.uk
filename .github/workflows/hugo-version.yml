@@ -1,0 +1,68 @@
+name: hugo-version
+
+on:
+  schedule:
+    - cron: "0 7 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  upgrade:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # Dependabot can't see the Hugo version, so compare .tool-versions with
+      # the latest Hugo release instead
+      - name: Check for a newer Hugo release
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          current=$(awk '$1 == "hugo" { print $2 }' .tool-versions)
+          latest=$(gh release view --repo gohugoio/hugo --json tagName -q .tagName | sed 's/^v//')
+          echo "current=$current" >> "$GITHUB_OUTPUT"
+          echo "latest=$latest" >> "$GITHUB_OUTPUT"
+          sed -i -E "s/^hugo .*/hugo $latest/" .tool-versions
+
+      # PRs opened with GITHUB_TOKEN don't trigger build-and-deploy, so check
+      # the site builds with the new version here
+      - name: Build with the new version
+        id: build
+        if: steps.version.outputs.current != steps.version.outputs.latest
+        continue-on-error: true
+        env:
+          HUGO_VERSION: ${{ steps.version.outputs.latest }}
+        run: |
+          HUGO_DOWNLOAD="hugo_withdeploy_${HUGO_VERSION}_linux-amd64.tar.gz"
+          wget "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/${HUGO_DOWNLOAD}"
+          tar xvzf "$HUGO_DOWNLOAD" hugo
+          ./hugo --logLevel info --destination "$RUNNER_TEMP/public"
+          rm hugo "$HUGO_DOWNLOAD"
+
+      # Also closes an open PR when .tool-versions is already up to date
+      - uses: peter-evans/create-pull-request@v8
+        with:
+          token: ${{ secrets.HUGO_VERSION_TOKEN || github.token }}
+          branch: hugo-version-update
+          delete-branch: true
+          add-paths: .tool-versions
+          commit-message: "chore: update Hugo to ${{ steps.version.outputs.latest }}"
+          title: "chore: update Hugo to ${{ steps.version.outputs.latest }}"
+          body: |
+            Updates Hugo from `${{ steps.version.outputs.current }}` to `${{ steps.version.outputs.latest }}` in `.tool-versions`, which `build-and-deploy` reads.
+
+            Test build with the new version: **${{ steps.build.outcome }}**
+
+            Release notes: https://github.com/gohugoio/hugo/releases/tag/v${{ steps.version.outputs.latest }}
+
+      - name: Fail if the build failed
+        if: steps.build.outcome == 'failure'
+        run: exit 1
