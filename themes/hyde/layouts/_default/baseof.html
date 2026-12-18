@@ -6,8 +6,11 @@
     </main>
 
     {{ if not hugo.IsServer }}
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-W55NHFY00X"></script>
-    <script defer src="/js/ga.js"></script>
+    <!-- Google Analytics: CookieConsent only runs these after analytics consent -->
+    <script type="text/plain" data-category="analytics" data-service="Google Analytics" src="https://www.googletagmanager.com/gtag/js?id=G-W55NHFY00X"></script>
+    <script type="text/plain" data-category="analytics" data-service="Google Analytics" src="/js/ga.js"></script>
     {{ end }}
+    <script defer src="/vendor/cookieconsent/cookieconsent.umd.js"></script>
+    <script defer src="/js/cookieconsent-config.js"></script>
   </body>
 </html>
