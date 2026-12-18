@@ -1,6 +1,10 @@
 name: build-and-deploy
 on: push
 
+permissions:
+  contents: read
+  id-token: write
+
 jobs:
   deploy:
     name: build-and-deploy
@@ -17,10 +21,12 @@ jobs:
           HUGO_VERSION: 0.172.3
       - name: hugo-build
         run: $HOME/hugo --logLevel info
+      - name: aws-credentials
+        if: github.ref == 'refs/heads/main'
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: arn:aws:iam::226304030120:role/github-actions-maxmanders-co-uk
+          aws-region: eu-west-1
       - name: hugo-deploy
         if: github.ref == 'refs/heads/main'
         run: $HOME/hugo deploy --logLevel info --maxDeletes -1
-        env:
-          AWS_REGION: 'eu-west-1'
-          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
