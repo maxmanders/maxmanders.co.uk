@@ -4,7 +4,7 @@ date: 2018-07-22
 ---
 
 I kinda suck at time management. Well, maybe that’s not entirely accurate. I’m easily distracted, and rubbish at saying
-“No.”. I try to manage tasks and my time, with [Bear](http://www.bear-writer.com/) and
+“No.”. I try to manage tasks and my time, with [Bear](https://bear.app/) and
 [Things3](https://culturedcode.com/things/). My work can sometimes be project based. By that I mean structured, long
 running, and not interrupt driven. In contrast, a lot of my work is interrupt driven. Disparate tasks with different
 deadlines and changing priorities. This can mean deferring something in progress, in order to pick up some higher
