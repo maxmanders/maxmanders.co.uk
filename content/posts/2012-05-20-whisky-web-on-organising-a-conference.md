@@ -12,8 +12,8 @@ perspective, and present a SWOT-analysis of sorts.
 
 It goes without saying that Whisky Web 2012 wouldn't have been possible without the speakers and delegates that made it
 the brilliant event that it was. However, none of that would have been possible were it not for the tenacity and
-determination of the organisers: [Juozas 'Joe' Kaziukėnas](http://juokaz.com/); [Michael
-Maclean](http://no-surprises.co.uk); [Dale Harvey](http://arandomurl.com/); [Paul
+determination of the organisers: [Juozas 'Joe' Kaziukėnas](http://juokaz.com/); Michael
+Maclean; [Dale Harvey](http://arandomurl.com/); [Paul
 Dragoonis](https://twitter.com/dr4goonis) and [me](https://maxmanders.co.uk)!
 
 An extra special thanks goes to

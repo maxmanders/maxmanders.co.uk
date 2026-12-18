@@ -2,6 +2,7 @@ baseURL: "https://maxmanders.co.uk/"
 title: "Max Manders"
 theme: "hyde"
 locale: "en-gb"
+disableHugoGeneratorInject: true
 
 params:
   description: "a bit of dev / a bit of ops"

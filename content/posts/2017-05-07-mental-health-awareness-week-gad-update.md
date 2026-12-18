@@ -8,7 +8,7 @@ Week](https://www.mentalhealth.org.uk/campaigns/mental-health-awareness-week) ne
 trying to raise wider awareness of mental health issues. FanDuel, my employer, are doing their part internally, by
 arranging activities and information sharing forums throughout the week. I'd like to contribute to these efforts by
 talking briefly about my experience of, and progress with, Generalised Anxiety Disorder. I wrote last year about [my
-diagnosis](/2016/09/05/-on-being-generally-anxious.html).
+diagnosis](/2016/09/05/on-being-generally-anxious/).
 
 It's been about eight months since I first went to speak with my doctor, and I'm so glad that I did. I've been taking
 20mg of Paroxetine every day now, and while there were some initial side effects (excessive tiredness and yawning, upset

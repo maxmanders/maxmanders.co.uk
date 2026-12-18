@@ -28,4 +28,4 @@ publish file:
 
 # Regenerate syntax.css for code highlighting, e.g. just syntax-css dracula
 syntax-css style="nord":
-    hugo gen chromastyles --style={{ style }} > themes/hyde/static/css/syntax.css
+    hugo gen chromastyles --style={{ style }} > themes/hyde/assets/css/syntax.css
