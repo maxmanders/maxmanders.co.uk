@@ -71,8 +71,22 @@ html {
 }
 
 /* Sidebar links */
-.sidebar a {
+.sidebar a,
+.sidebar .link-button {
   color: #fff;
+}
+
+/* Buttons that look like links, e.g. cookie settings */
+.link-button {
+  padding: 0;
+  font: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.link-button:hover,
+.link-button:focus {
+  text-decoration: underline;
 }
 
 /* About section */

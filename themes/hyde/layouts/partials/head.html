@@ -20,6 +20,7 @@
   {{ $screen := slice (resources.Get "css/syntax.css") (resources.Get "css/nord.css") | resources.Concat "css/screen.css" | minify | fingerprint -}}
   <link type="text/css" rel="stylesheet" href="{{ $main.RelPermalink }}">
   <link type="text/css" rel="stylesheet" href="{{ $screen.RelPermalink }}" media="screen">
+  <link type="text/css" rel="stylesheet" href="/vendor/cookieconsent/cookieconsent.css">
   {{ partial "head_fonts.html" . }}
 
   <!-- Icons -->

@@ -100,10 +100,55 @@ tbody tr:nth-child(odd) th,
   background-color: var(--nord1);
 }
 .sidebar a,
+.sidebar .link-button,
 .sidebar-about h1 {
   color: var(--nord6);
 }
 .sidebar a:hover,
-.sidebar a:focus {
+.sidebar a:focus,
+.sidebar .link-button:hover,
+.sidebar .link-button:focus {
   color: var(--nord8);
+}
+
+/* Cookie consent dialogs */
+#cc-main {
+  --cc-font-family: "PT Sans", Helvetica, Arial, sans-serif;
+  --cc-bg: var(--nord1);
+  --cc-primary-color: var(--nord6);
+  --cc-secondary-color: var(--nord4);
+  --cc-link-color: var(--nord8);
+  --cc-btn-primary-bg: var(--nord8);
+  --cc-btn-primary-color: var(--nord0);
+  --cc-btn-primary-border-color: var(--nord8);
+  --cc-btn-primary-hover-bg: var(--nord6);
+  --cc-btn-primary-hover-color: var(--nord0);
+  --cc-btn-primary-hover-border-color: var(--nord6);
+  --cc-btn-secondary-bg: var(--nord2);
+  --cc-btn-secondary-color: var(--nord6);
+  --cc-btn-secondary-border-color: var(--nord2);
+  --cc-btn-secondary-hover-bg: var(--nord3);
+  --cc-btn-secondary-hover-color: var(--nord6);
+  --cc-btn-secondary-hover-border-color: var(--nord3);
+  --cc-separator-border-color: var(--nord2);
+  --cc-toggle-on-bg: var(--nord8);
+  --cc-toggle-off-bg: var(--nord3);
+  --cc-toggle-on-knob-bg: var(--nord0);
+  --cc-toggle-off-knob-bg: var(--nord6);
+  --cc-toggle-enabled-icon-color: var(--nord0);
+  --cc-toggle-disabled-icon-color: var(--nord6);
+  --cc-toggle-readonly-bg: var(--nord2);
+  --cc-toggle-readonly-knob-bg: var(--nord4);
+  --cc-toggle-readonly-knob-icon-color: var(--nord2);
+  --cc-section-category-border: var(--nord2);
+  --cc-cookie-category-block-bg: var(--nord0);
+  --cc-cookie-category-block-border: var(--nord2);
+  --cc-cookie-category-block-hover-bg: var(--nord2);
+  --cc-cookie-category-block-hover-border: var(--nord3);
+  --cc-cookie-category-expanded-block-bg: var(--nord0);
+  --cc-cookie-category-expanded-block-hover-bg: var(--nord2);
+  --cc-overlay-bg: rgba(46, 52, 64, .8);
+  --cc-footer-bg: var(--nord0);
+  --cc-footer-color: var(--nord4);
+  --cc-footer-border-color: var(--nord2);
 }
